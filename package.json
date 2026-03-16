@@ -1,0 +1,36 @@
+{
+  "name": "ai-coding-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered coding assistant platform — webhook + CrewAI pipeline",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.0",
+  "workspaces": [
+    "webhook"
+  ],
+  "scripts": {
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "ci": "pnpm lint && pnpm typecheck && pnpm test",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.0.0",
+    "lint-staged": "^15.0.0"
+  },
+  "lint-staged": {
+    "webhook/**/*.js": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "crew/**/*.py": [
+      "ruff check --fix",
+      "ruff format"
+    ]
+  }
+}
